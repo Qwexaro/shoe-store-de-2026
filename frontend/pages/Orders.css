@@ -1,0 +1,92 @@
+.orders-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 24px 20px;
+}
+
+.orders-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.orders-add-btn {
+  padding: 6px 14px;
+  border: 1px solid #000;
+  background-color: #e0e0e0;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.order-card {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  border: 2px solid #000;
+  padding: 10px;
+  margin-bottom: 12px;
+  background-color: #fff;
+  color: #000;
+}
+
+.order-card.clickable {
+  cursor: pointer;
+}
+
+.order-info {
+  flex: 1;
+  border: 1px solid #000;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.order-info p {
+  margin: 3px 0;
+  font-size: 15px;
+}
+
+.order-title {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.order-delivery {
+  width: 170px;
+  border: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.order-delivery p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.order-delivery-date {
+  font-weight: bold;
+  font-size: 15px !important;
+  margin-top: 4px !important;
+}
+
+.order-delete-btn {
+  margin-top: 10px;
+  background-color: #d32f2f;
+  color: #fff;
+  border: 1px solid #000;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.orders-status-msg {
+  font-size: 16px;
+  text-align: center;
+  margin-top: 24px;
+}
