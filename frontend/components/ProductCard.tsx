@@ -3,7 +3,12 @@ import './ProductCard.css';
 import placeholder from '../src/assets/picture.png';
 import { ProductCardProps } from '../interfaces/ProductCardProps';
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  isAdmin,
+  onEdit,
+  onDelete,
+}: ProductCardProps) {
   const {
     category,
     name,
@@ -22,12 +27,27 @@ export default function ProductCard({ product }: ProductCardProps) {
   const imageUrl = image ? `/api/images/${image}` : null;
   const src = imageUrl && !imgError ? imageUrl : placeholder;
 
+  const isOutOfStock = amount === 0;
   const hasDiscount = discount > 0;
   const hasHighDiscount = discount > 15;
   const finalPrice = Number((price * (1 - discount / 100)).toFixed(2));
 
+  let cardModifierClass = '';
+  if (isOutOfStock) {
+    cardModifierClass = 'out-of-stock';
+  } else if (hasHighDiscount) {
+    cardModifierClass = 'high-discount';
+  }
+
   return (
-    <div className={`product-card ${hasHighDiscount ? 'high-discount' : ''}`}>
+    <div
+      className={`product-card ${cardModifierClass} ${isAdmin ? 'clickable' : ''}`}
+      onClick={() => {
+        if (isAdmin && onEdit) {
+          onEdit(product);
+        }
+      }}
+    >
       <div className="product-photo">
         <img
           src={src}
@@ -62,6 +82,18 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p>Действующая</p>
         <p>скидка</p>
         <p className="discount-value">{discount}%</p>
+        {isAdmin && onDelete && (
+          <button
+            type="button"
+            className="delete-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(product);
+            }}
+          >
+            Удалить
+          </button>
+        )}
       </div>
     </div>
   );

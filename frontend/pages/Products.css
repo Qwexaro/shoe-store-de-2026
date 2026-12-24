@@ -1,0 +1,43 @@
+.products-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 24px 20px;
+}
+
+.products-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.products-search {
+  flex: 1;
+  min-width: 240px;
+  padding: 6px 10px;
+  border: 1px solid #000;
+  font-size: 14px;
+}
+
+.products-select {
+  padding: 6px 10px;
+  border: 1px solid #000;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+.products-add-btn {
+  padding: 6px 14px;
+  border: 1px solid #000;
+  background-color: #e0e0e0;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.products-status-msg {
+  font-size: 16px;
+  text-align: center;
+  margin-top: 24px;
+}

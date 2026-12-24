@@ -1,28 +1,18 @@
-import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import Login from '../pages/Login'
-import Products from '../pages/Products'
-
-function PrivateRoute({ children }: { children: React.JSX.Element }) {
-  const token = localStorage.getItem('token')
-  return token ? children : <Navigate to="/login" />
-}
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Login from '../pages/Login';
+import Products from '../pages/Products';
+import ProductForm from '../pages/ProductForm';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
-        <Route
-          path="/products"
-          element={
-            <PrivateRoute>
-              <Products />
-            </PrivateRoute>
-          }
-        />
-        <Route path="*" element={<Navigate to="/login" />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/products/new" element={<ProductForm />} />
+        <Route path="/products/:id/edit" element={<ProductForm />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }

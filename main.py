@@ -14,7 +14,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.mount("/api/images", StaticFiles(directory="src/static/images"), name="images")
+app.mount("/api/images", StaticFiles(directory="src/static/Images"), name="images")
+
 
 app.add_middleware(
     CORSMiddleware,
