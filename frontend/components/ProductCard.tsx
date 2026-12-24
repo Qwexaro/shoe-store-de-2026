@@ -1,0 +1,68 @@
+import { useState } from 'react';
+import './ProductCard.css';
+import placeholder from '../src/assets/picture.png';
+import { ProductCardProps } from '../interfaces/ProductCardProps';
+
+export default function ProductCard({ product }: ProductCardProps) {
+  const {
+    category,
+    name,
+    description,
+    producer,
+    supplier,
+    price,
+    unit,
+    amount,
+    discount,
+    image,
+  } = product;
+
+  const [imgError, setImgError] = useState<boolean>(false);
+
+  const imageUrl = image ? `/api/images/${image}` : null;
+  const src = imageUrl && !imgError ? imageUrl : placeholder;
+
+  const hasDiscount = discount > 0;
+  const hasHighDiscount = discount > 15;
+  const finalPrice = Number((price * (1 - discount / 100)).toFixed(2));
+
+  return (
+    <div className={`product-card ${hasHighDiscount ? 'high-discount' : ''}`}>
+      <div className="product-photo">
+        <img
+          src={src}
+          alt={name}
+          onError={() => setImgError(true)}
+        />
+      </div>
+
+      <div className="product-info">
+        <p className="product-title">
+          <strong>{category} | {name}</strong>
+        </p>
+        <p>Описание товара: {description || '—'}</p>
+        <p>Производитель: {producer}</p>
+        <p>Поставщик: {supplier}</p>
+        <p>
+          Цена:{' '}
+          {hasDiscount ? (
+            <>
+              <span className="old-price">{price}</span>{' '}
+              <span className="final-price">{finalPrice}</span>
+            </>
+          ) : (
+            <span>{price}</span>
+          )}
+        </p>
+        <p>Единица измерения: {unit}</p>
+        <p>Количество на складе: {amount}</p>
+      </div>
+
+      <div className="product-discount">
+        <p>Действующая</p>
+        <p>скидка</p>
+        <p className="discount-value">{discount}%</p>
+      </div>
+    </div>
+  );
+}
