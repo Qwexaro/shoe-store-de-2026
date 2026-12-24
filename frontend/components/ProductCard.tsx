@@ -22,10 +22,23 @@ export default function ProductCard({
     image,
   } = product;
 
-  const [imgError, setImgError] = useState<boolean>(false);
+  const [imgStage, setImgStage] = useState<'primary' | 'pngFallback' | 'placeholder'>('primary');
 
-  const imageUrl = image ? `/api/images/${image}` : null;
-  const src = imageUrl && !imgError ? imageUrl : placeholder;
+  let src = placeholder;
+  if (image && imgStage === 'primary') {
+    src = `/api/images/${image}`;
+  } else if (image && imgStage === 'pngFallback') {
+    const baseName = image.replace(/\.[^/.]+$/, '');
+    src = `/api/images/${baseName}.png`;
+  }
+
+  const handleImageError = () => {
+    if (imgStage === 'primary' && image && !image.toLowerCase().endsWith('.png')) {
+      setImgStage('pngFallback');
+    } else {
+      setImgStage('placeholder');
+    }
+  };
 
   const isOutOfStock = amount === 0;
   const hasDiscount = discount > 0;
@@ -52,7 +65,7 @@ export default function ProductCard({
         <img
           src={src}
           alt={name}
-          onError={() => setImgError(true)}
+          onError={handleImageError}
         />
       </div>
 

@@ -81,22 +81,27 @@ async def get_products():
     try:
         cursor = conn.cursor(as_dict=True)
         query = (
-            "SELECT p.id, p.article, p.image, p.name, "
-            "p.category_id, category.name AS category, p.description, "
-            "p.producer_id, producer.name AS producer, "
-            "p.supplier_id, supplier.name AS supplier, "
-            "p.price, p.unit_id, units.value AS unit, p.amount, p.discount "
+            "SELECT p.*, "
+            "ISNULL(category.name, 'Без категории') AS category, "
+            "ISNULL(producer.name, 'Не указан') AS producer, "
+            "ISNULL(supplier.name, 'Не указан') AS supplier, "
+            "ISNULL(units.value, 'шт') AS unit "
             "FROM products p "
-            "JOIN units ON units.id = p.unit_id "
-            "JOIN supplier ON supplier.id = p.supplier_id "
-            "JOIN producer ON producer.id = p.producer_id "
-            "JOIN category ON category.id = p.category_id "
-            "ORDER BY p.id ASC"
+            "LEFT JOIN units ON units.id = p.unit_id "
+            "LEFT JOIN supplier ON supplier.id = p.supplier_id "
+            "LEFT JOIN producer ON producer.id = p.producer_id "
+            "LEFT JOIN category ON category.id = p.category_id"
         )
         cursor.execute(query)
-        return cursor.fetchall()
+        rows = cursor.fetchall()
+
+        for idx, row in enumerate(rows, start=1):
+            if "id" not in row:
+                row["id"] = row.get("product_id") or row.get("article") or idx
+        return rows
     finally:
         conn.close()
+
 
 
 @router.get("/dictionaries")
@@ -133,17 +138,18 @@ async def get_product_by_id(product_id: int):
         cursor = conn.cursor(as_dict=True)
         query = (
             "SELECT p.id, p.article, p.image, p.name, "
-            "p.category_id, category.name AS category, p.description, "
-            "p.producer_id, producer.name AS producer, "
-            "p.supplier_id, supplier.name AS supplier, "
-            "p.price, p.unit_id, units.value AS unit, p.amount, p.discount "
+            "p.category_id, ISNULL(category.name, 'Без категории') AS category, p.description, "
+            "p.producer_id, ISNULL(producer.name, 'Не указан') AS producer, "
+            "p.supplier_id, ISNULL(supplier.name, 'Не указан') AS supplier, "
+            "p.price, p.unit_id, ISNULL(units.value, 'шт') AS unit, p.amount, p.discount "
             "FROM products p "
-            "JOIN units ON units.id = p.unit_id "
-            "JOIN supplier ON supplier.id = p.supplier_id "
-            "JOIN producer ON producer.id = p.producer_id "
-            "JOIN category ON category.id = p.category_id "
-            "WHERE p.id = %s"
+            "LEFT JOIN units ON units.id = p.unit_id "
+            "LEFT JOIN supplier ON supplier.id = p.supplier_id "
+            "LEFT JOIN producer ON producer.id = p.producer_id "
+            "LEFT JOIN category ON category.id = p.category_id "
+            "ORDER BY p.id ASC"
         )
+
         cursor.execute(query, (product_id,))
         product = cursor.fetchone()
         if not product:
