@@ -13,9 +13,9 @@
 ```text
 ├── docs/                       # Артефакты проектной документации (Модули 1-4)
 │   ├── shoeStore2.sql          # Полный SQL-скрипт развертывания БД (схема и данные)
-│   ├── ER_diagram.pdf          # ER-диаграмма базы данных
-│   ├── algorithm_flowchart.pdf # Блок-схема алгоритма по ГОСТ 19.701-90
-│   └── debug_report.docx       # Отчет об отладке и тестировании системы
+│   └── ER_DIAGRAM.pngf          # ER-диаграмма базы данных
+│    
+│    
 ├── src/                        # Исходный код Backend (FastAPI)
 │   ├── controllers/            # REST API эндпоинты (auth, products, orders)
 │   ├── models/                 # Pydantic-схемы валидации запросов и ответов
